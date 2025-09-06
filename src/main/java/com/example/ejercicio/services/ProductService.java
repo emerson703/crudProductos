@@ -52,4 +52,17 @@ public class ProductService {
         return productRepository.findByPrecioGreaterThan(precio);
     }
 
+    public List<Product> getProductFilterByName(String nombre){
+        List<Product> lstProduct = this.productRepository.buscarPorName(nombre);
+        return lstProduct;
+    }
+
+
+
+    public String getOneProductOnly(Long id) {
+        Optional<Product> p = productRepository.findById(id);
+        String nombre = p.get().getNombre();
+        return nombre;
+    }
+
 }

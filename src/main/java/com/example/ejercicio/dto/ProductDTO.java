@@ -1,0 +1,26 @@
+package com.example.ejercicio.dto;
+
+public class ProductDTO {
+    private String nombre;
+    private String precio;
+
+    public ProductDTO(){
+
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(String precio) {
+        this.precio = precio;
+    }
+}

@@ -1,7 +1,9 @@
 package com.example.ejercicio.controllers;
 
+import com.example.ejercicio.exception.BadRequestException;
 import com.example.ejercicio.repository.Product;
 import com.example.ejercicio.services.ProductService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -49,6 +51,36 @@ public class ProductController {
     @GetMapping("/precio/{precio}")
     public List<Product> ListarPrecioMayor(@PathVariable double precio){
         return productService.ListarPorPrecioMayor(precio);
+    }
+
+
+    @GetMapping("/cookies")
+    public String getOneCokie(@CookieValue(value = "user-token",defaultValue = "desconocido") String token){
+        return "El valor del cooki es"+token;
+    }
+
+    @GetMapping("/multiHeader")
+    public String getMultiHeader(
+        @RequestHeader(value = "User-Agent", defaultValue = "es-Pe")String useAgent,
+        @RequestHeader(value = "Accept-Languaje", defaultValue = "fr-default") String language
+    ){
+        return "El valor del cokie es |" + useAgent + "lenguaje"+ language;
+    }
+    //
+    @GetMapping("/filter")
+    public List<Product> getFilterByName(@RequestParam("name") String name){
+
+        return this.productService.getProductFilterByName(name);
+    }
+    //
+
+    @GetMapping("/testv1/{id}")
+    public ResponseEntity<String> getTestv1(@PathVariable Long id){
+        if(id == null || id ==0){
+            throw new BadRequestException("El id no puede ser vacio");
+        }
+        String result = this.productService.getOneProductOnly((id));
+        return ResponseEntity.ok().body(result);
     }
 
 }
